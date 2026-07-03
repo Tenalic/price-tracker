@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Plus, Edit2, Trash2, TrendingUp, TrendingDown, DollarSign, Calendar, SlidersHorizontal, ChevronUp, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Plus, Edit2, Trash2, TrendingUp, TrendingDown, DollarSign, Calendar, SlidersHorizontal, ChevronUp, ChevronDown, AlertCircle } from 'lucide-react';
 import {
   LineChart,
   Line,
@@ -42,7 +42,6 @@ export const ProductDetail: React.FC = () => {
   const {
     entries,
     loading: entriesLoading,
-    error: entriesError,
     stats,
     createEntry,
     updateEntry,

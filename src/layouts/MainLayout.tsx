@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { TrendingUp, LogOut, Sun, Moon, User as UserIcon } from 'lucide-react';
+import { TrendingUp, LogOut, Sun, Moon } from 'lucide-react';
 import useAuth from '../features/auth/hooks/useAuth';
 import useTheme from '../hooks/useTheme';
 import './MainLayout.css';

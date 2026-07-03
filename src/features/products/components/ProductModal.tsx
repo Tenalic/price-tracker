@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, X, FolderPlus } from 'lucide-react';
+import { X, FolderPlus } from 'lucide-react';
 import type { Product, Category, UnitType } from '../../../types/index';
 import { AVAILABLE_ICONS } from '../../../utils/icons';
 

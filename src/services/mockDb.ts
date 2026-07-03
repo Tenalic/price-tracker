@@ -8,7 +8,7 @@ const DEFAULT_CATEGORIES: Category[] = [
   { id: 'cat-4', name: 'Produits Laitiers', icon: 'milk', isCustom: false },
 ];
 
-const INITIAL_PRODUCTS = (userId: string): Product[] => [
+const INITIAL_PRODUCTS = (): Product[] => [
   {
     id: 'mock-prod-1',
     name: 'Bananes Cavendish',
@@ -134,7 +134,7 @@ export const mockDb = {
     const updatedUsers = [...users, newUser];
     
     // Initialise avec des produits et relevés de démo
-    const userProducts = INITIAL_PRODUCTS(newUser.id).map(p => ({ ...p, userId: newUser.id }));
+    const userProducts = INITIAL_PRODUCTS().map(p => ({ ...p, userId: newUser.id }));
     const userEntries = INITIAL_ENTRIES().map(e => {
       // Lie au bon produit mocké
       return { ...e, userId: newUser.id };
@@ -437,9 +437,9 @@ const initMockStorage = () => {
     const username = 'Demo User';
     
     const newUser = { id: 'u-demo', email, pwdHash, username };
-    
+
     const categories = [] as any[];
-    const products = INITIAL_PRODUCTS('u-demo').map(p => ({ ...p, userId: 'u-demo', categoryId: p.category.id }));
+    const products = INITIAL_PRODUCTS().map(p => ({ ...p, userId: 'u-demo', categoryId: p.category.id }));
     const entries = INITIAL_ENTRIES().map(e => ({ ...e, userId: 'u-demo' }));
     
     localStorage.setItem('mock_users', JSON.stringify([newUser]));
