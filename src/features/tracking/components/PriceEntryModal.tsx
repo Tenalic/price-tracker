@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { PriceEntry } from '../../../types/index';
+import Portal from '../../../components/Portal';
 
 interface PriceEntryModalProps {
   isOpen: boolean;
@@ -72,13 +73,20 @@ export const PriceEntryModal: React.FC<PriceEntryModalProps> = ({
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+    <Portal onEscapeKey={onClose}>
+      <div
+        className="modal-overlay"
+        onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="price-entry-modal-title"
+      >
+        <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h3 className="modal-title">
+          <h3 className="modal-title" id="price-entry-modal-title">
             {entry ? 'Modifier le relevé' : 'Ajouter un relevé de prix'}
           </h3>
-          <button className="btn btn-ghost" style={{ padding: '4px' }} onClick={onClose}>
+          <button className="btn btn-ghost" style={{ padding: '4px' }} onClick={onClose} aria-label="Fermer">
             <X size={20} />
           </button>
         </div>
@@ -161,8 +169,9 @@ export const PriceEntryModal: React.FC<PriceEntryModalProps> = ({
             </button>
           </div>
         </form>
+        </div>
       </div>
-    </div>
+    </Portal>
   );
 };
 export default PriceEntryModal;

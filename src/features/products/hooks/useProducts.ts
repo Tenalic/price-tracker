@@ -9,6 +9,12 @@ export const useProducts = (initialSearch = '', initialCategory = '') => {
   const [search, setSearch] = useState<string>(initialSearch);
   const [categoryFilter, setCategoryFilter] = useState<string>(initialCategory);
 
+  /** Tri par date décroissante — le produit le plus récent en premier */
+  const sortByMostRecent = (list: Product[]): Product[] =>
+    [...list].sort(
+      (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    );
+
   const fetchProducts = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -17,7 +23,7 @@ export const useProducts = (initialSearch = '', initialCategory = '') => {
         search || undefined,
         categoryFilter || undefined
       );
-      setProducts(data);
+      setProducts(sortByMostRecent(data));
     } catch (err: any) {
       console.error(err);
       setError(err.response?.data?.message || 'Erreur lors du chargement des produits');
